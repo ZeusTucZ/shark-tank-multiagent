@@ -6,11 +6,11 @@ Escena de Unity del reto de ENDAVA (equipo Tokens de Neil, Modelación de sistem
 
 ## Demostración
 
-[**▶ Ver la simulación completa (3:51)**](https://raw.githubusercontent.com/ZeusTucZ/shark-tank-multiagent/main/Entrega_Escena/pitch-demo.mp4) · Sin audio · Diálogos en español
+**Simulación completa (3:51)** · Sin audio · Diálogos en español
 
 Sigue la presentación de Puente, las preguntas de los jueces y la negociación de una oferta. El video muestra una partida sin inversión y otra en la que se cierra un trato.
 
-[![Vista general de la simulación](Entrega_Escena/02_vista_general.png)](https://raw.githubusercontent.com/ZeusTucZ/shark-tank-multiagent/main/Entrega_Escena/pitch-demo.mp4)
+https://github.com/user-attachments/assets/10c74ae7-b78e-4f66-8a9b-c6504018c21d
 
 ## Cómo abrirlo
 1. Unity **6000.3.7f1** (URP).
