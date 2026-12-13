@@ -47,13 +47,11 @@ Use Unity **6000.3.7f1** with the Universal Render Pipeline and Python **3.13**.
 
 ## System architecture
 
-![Unity polls the FastAPI service, which coordinates the financial, technical and market judges. All three judges and the entrepreneur use Azure OpenAI.](docs/architecture.svg)
+![Unity polls the FastAPI service, which coordinates the financial, technical and market judges. All three judges and the entrepreneur use Azure OpenAI. One optional ngrok tunnel routes requests to four services via port 8080.](docs/architecture.svg)
 
 [Unity’s launcher](Assets/Scripts/LanzadorAgentes.cs) starts [correr_local.py](Agentes/correr_local.py). The Python runner starts each judge in a separate process, waits for their health checks, then runs the entrepreneur and the FastAPI service.
 
 During a round, the service calls `POST /evaluate` on each active judge in turn. Unity polls `GET /consultar_historial?desde=N` for new messages and updates the scene. When a judge asks a question, the player can request a draft from the entrepreneur agent before sending a reply.
-
-The diagram shows direct local connections. With ngrok enabled, the service calls the judges through one tunnel and a gateway on port 8080. Unity still connects to port 8000 locally unless `unityPorNgrok` is enabled.
 
 | Component | Responsibility | Local port |
 | --- | --- | --- |
@@ -64,6 +62,18 @@ The diagram shows direct local connections. With ngrok enabled, the service call
 | [Gateway](Agentes/correr_local.py) | Routes requests through a single optional ngrok tunnel | 8080 |
 
 In [Assets/Scripts](Assets/Scripts/), `ServicioCliente` handles HTTP requests, `RondaManager` updates the scene as decisions arrive, and `FormularioIdea` handles input and negotiation. `DialogoNovela` displays dialogue and `VozAnimalese` generates character sounds.
+
+### How ngrok routes a pitch
+
+The [local runner](Agentes/correr_local.py) uses one tunnel for four services. It chooses the judge URLs at startup. Unity selects its own connection separately.
+
+1. **Start the judges.** Each judge runs in a separate process. The runner waits for all three local `GET /status` checks to pass within a shared 180-second deadline. If a local judge never starts, startup stops.
+2. **Choose the judge routes.** The runner starts the gateway on `127.0.0.1:8080`. If ngrok opens, it checks `/financiero/status`, `/tecnologico/status` and `/mercado/status` through the public URL. All three must pass. If the tunnel is disabled, unavailable or fails a check, all judge calls use loopback addresses for that run. This check happens at startup, so a later tunnel outage may require a restart.
+3. **Connect Unity.** The runner records the selected mode and URLs in `Agentes/logs/conexion.json`. [LanzadorAgentes](Assets/Scripts/LanzadorAgentes.cs) uses `localhost:8000` by default, even when judge traffic uses ngrok. Set `unityPorNgrok = true` to use the tunnel’s `/servicio` route when available.
+
+**Trace a request.** The coordinator sends `POST /tecnologico/evaluate` through the tunnel. The gateway removes `/tecnologico`, forwards the JSON body to `http://127.0.0.1:8002/evaluate` and relays the response. Unity receives the resulting dialogue on its next history poll. An unknown prefix returns `404`. The gateway preserves upstream HTTP errors and returns `502` if it cannot reach the target.
+
+**Exposure.** The gateway has no application-level authentication. The tunnel exposes all four routes even when Unity connects locally. For a local demo, run without an ngrok token. Azure model requests still require internet access.
 
 ### Service API
 
