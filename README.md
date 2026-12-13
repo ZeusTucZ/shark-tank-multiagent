@@ -14,6 +14,8 @@ https://github.com/user-attachments/assets/10c74ae7-b78e-4f66-8a9b-c6504018c21d
 
 Team **Tokens de Neil** built this simulation for the Endava challenge in the Multi-Agent Systems Modeling with Computer Graphics course at Tecnológico de Monterrey, Campus Monterrey.
 
+[Explore the system architecture](#system-architecture)
+
 ## Try a pitch
 
 After [setup](#setup), choose **English** in the language selector. The Spanish labels below also help you navigate the original interface.
@@ -43,9 +45,15 @@ Use Unity **6000.3.7f1** with the Universal Render Pipeline and Python **3.13**.
 
 **Privacy and cost.** Local mode keeps communication between agents on your machine. Model requests still send pitch details and answers to Azure and may incur charges. Use fictional data for demos. Providing an ngrok token opens a public tunnel to the agent services. Leave it blank unless you need remote access.
 
-## How the simulation works
+## System architecture
 
-[Unity’s launcher](Assets/Scripts/LanzadorAgentes.cs) starts [correr_local.py](Agentes/correr_local.py). The Python runner starts each judge in a separate process, waits for their health checks, then runs the entrepreneur and the FastAPI service. Unity sends the pitch to that service and polls for dialogue and decisions.
+![Unity polls the FastAPI service, which coordinates the financial, technical and market judges. All three judges and the entrepreneur use Azure OpenAI.](docs/architecture.svg)
+
+[Unity’s launcher](Assets/Scripts/LanzadorAgentes.cs) starts [correr_local.py](Agentes/correr_local.py). The Python runner starts each judge in a separate process, waits for their health checks, then runs the entrepreneur and the FastAPI service.
+
+During a round, the service calls `POST /evaluate` on each active judge in turn. Unity polls `GET /consultar_historial?desde=N` for new messages and updates the scene. When a judge asks a question, the player can request a draft from the entrepreneur agent before sending a reply.
+
+The diagram shows direct local connections. With ngrok enabled, the service calls the judges through one tunnel and a gateway on port 8080. Unity still connects to port 8000 locally unless `unityPorNgrok` is enabled.
 
 | Component | Responsibility | Local port |
 | --- | --- | --- |
