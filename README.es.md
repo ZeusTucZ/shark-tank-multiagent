@@ -70,7 +70,7 @@ Antes de la sesión recorre la escena (general, emprendedor, pantalla, jueces). 
 
 ## Arquitectura del sistema
 
-![Unity consulta a FastAPI. El servicio coordina a los jueces de finanzas, tecnología y mercado. Los tres jueces y el emprendedor usan Azure OpenAI.](docs/architecture.es.svg)
+![Unity consulta a FastAPI. El servicio coordina a los jueces de finanzas, tecnología y mercado. Los tres jueces y el emprendedor usan Azure OpenAI. Un túnel opcional de ngrok conecta las cuatro rutas al gateway local en el puerto 8080.](docs/architecture.es.svg)
 
 Al iniciar una ronda, el servicio envía la propuesta a cada juez activo por turno mediante `POST /evaluate`. Unity consulta `GET /consultar_historial?desde=N` para recibir los mensajes nuevos y actualizar la escena. El jugador puede pedir al agente emprendedor que redacte una respuesta antes de enviarla.
 
@@ -78,10 +78,6 @@ Al iniciar una ronda, el servicio envía la propuesta a cada juez activo por tur
 - `Agentes/1_juez_financiero.ipynb`, `2_juez_tecnologico.ipynb`, `3_juez_mercado.ipynb`: un juez cada uno (FastAPI).
 - `Agentes/4_emprendedor_servicio_unity.ipynb`: el emprendedor, que llama a los jueces, y el **Servicio** al que se conecta Unity.
 - `Agentes/correr_local.py`: corre el código de esos 4 notebooks sin Colab. Jueces en los puertos 8001-8003, Servicio en el 8000.
-- **ngrok**: la cuenta gratis tiene un solo dominio, así que se abre **un** túnel hacia una "puerta" (puerto 8080) que reparte por ruta:
-  `https://<dominio>/financiero`, `/tecnologico`, `/mercado` y `/servicio`. El emprendedor llama a los jueces por esas URLs.
-  Unity habla con el Servicio por `localhost` para no gastar la cuota gratis de ngrok (20,000 peticiones al mes); `LanzadorAgentes.unityPorNgrok` lo cambia.
-  Cómo quedó la conexión se guarda en `Agentes/logs/conexion.json`.
 - `LanzadorAgentes` (Unity) arranca `correr_local.py` al darle Play. Los agentes siguen vivos entre un Play y otro, y se cierran solos al cerrar Unity.
 - Si algo falla, los mensajes de cada agente quedan en `Agentes/logs/`.
 
@@ -91,6 +87,18 @@ cd Agentes
 .venv\Scripts\python correr_local.py
 curl http://localhost:8000/estado
 ```
+
+### Cómo se enrutan las solicitudes por ngrok
+
+El [ejecutor local](Agentes/correr_local.py) usa un túnel para cuatro servicios. Al arrancar, elige las rutas de los jueces. Unity elige su conexión por separado.
+
+1. **Inicio de los jueces.** Cada juez se ejecuta en un proceso independiente. Los tres deben responder a `GET /status` en sus puertos locales dentro de un plazo compartido de 180 segundos. Si alguno no arranca, el inicio se interrumpe.
+2. **Selección de rutas.** El ejecutor inicia el gateway en `127.0.0.1:8080`. Si se abre el túnel, comprueba `/financiero/status`, `/tecnologico/status` y `/mercado/status` mediante la URL pública. Si el túnel está desactivado, no se abre o falla una sola prueba, se usan las direcciones locales para los tres jueces. La comprobación ocurre al inicio. Si el túnel se cae después, puede ser necesario reiniciar.
+3. **Conexión de Unity.** El ejecutor guarda el modo y las URL en `Agentes/logs/conexion.json`. [LanzadorAgentes](Assets/Scripts/LanzadorAgentes.cs) usa `localhost:8000` por defecto, incluso cuando las llamadas a los jueces pasan por ngrok. Con `unityPorNgrok = true`, Unity usa la ruta `/servicio` si el túnel está disponible.
+
+**Ejemplo.** El coordinador envía `POST /tecnologico/evaluate` por el túnel. El gateway elimina `/tecnologico`, reenvía el cuerpo JSON a `http://127.0.0.1:8002/evaluate` y devuelve la respuesta. Unity recibe el diálogo en la siguiente consulta del historial. Un prefijo desconocido devuelve `404`. El gateway conserva los errores HTTP del servicio de destino y devuelve `502` si no logra conectarse.
+
+**Exposición.** El gateway no implementa autenticación de aplicación. El túnel expone las cuatro rutas aunque Unity se conecte localmente. Para una demostración local, ejecuta el proyecto sin token de ngrok. Las solicitudes a Azure aún requieren internet.
 
 ### Usar Colab en lugar de la computadora
 Los mismos notebooks funcionan en Colab:
