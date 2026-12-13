@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="814" viewBox="0 0 1000 814" role="img" aria-labelledby="title desc"><title id="title">System architecture</title>
+<desc id="desc">Unity polls a Python service that coordinates three judges. All four agents call Azure OpenAI.</desc>
+<rect x="0" y="0" width="1000" height="814" rx="22" fill="#f3f7fc" stroke="none" stroke-width="1.6"/>
+<text x="36" y="47" font-family="Arial, Liberation Sans, sans-serif" font-size="29" font-weight="700" fill="#10253f" text-anchor="start">System architecture</text>
+<path d="M480 39h38" fill="none" stroke="#225bc1" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="529" y="45" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="700" fill="#225bc1" text-anchor="start">HTTP</text>
+<path d="M639 39h39" fill="none" stroke="#6941bd" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 7"/>
+<text x="690" y="45" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="700" fill="#6941bd" text-anchor="start">Model request</text>
+<rect x="36" y="76" width="868" height="114" rx="16" fill="#10253f" stroke="none" stroke-width="1.6"/>
+<path d="M68 116l21 -12 21 12v24l-21 12 -21 -12z M68 116l21 12 21 -12 M89 128v24" fill="none" stroke="#6ae1cb" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="134" y="121" font-family="Arial, Liberation Sans, sans-serif" font-size="26" font-weight="700" fill="#ffffff" text-anchor="start">Unity client</text>
+<text x="134" y="157" font-family="Arial, Liberation Sans, sans-serif" font-size="21" font-weight="400" fill="#d6e5fb" text-anchor="start">Pitch form, dialogue, offers and 3D scene</text>
+<rect x="817" y="99" width="60" height="32" rx="8" fill="#274566" stroke="none" stroke-width="1.6"/>
+<text x="847.0" y="121" font-family="Consolas, Liberation Mono, monospace" font-size="18" font-weight="700" fill="#ffffff" text-anchor="middle">C#</text>
+<path d="M346 190V265" fill="none" stroke="#225bc1" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M346 274l-8 -13h16Z" fill="#225bc1"/>
+<path d="M596 274V200" fill="none" stroke="#225bc1" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M596 190l-8 13h16Z" fill="#225bc1"/>
+<text x="326" y="225" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="700" fill="#225bc1" text-anchor="end">Pitch, answers, offers</text>
+<text x="326" y="249" font-family="Consolas, Liberation Mono, monospace" font-size="16" font-weight="400" fill="#455c74" text-anchor="end">POST</text>
+<text x="615" y="225" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="700" fill="#225bc1" text-anchor="start">New events from polling</text>
+<text x="615" y="249" font-family="Consolas, Liberation Mono, monospace" font-size="16" font-weight="400" fill="#455c74" text-anchor="start">GET /consultar_historial</text>
+<rect x="36" y="274" width="868" height="150" rx="16" fill="#ffffff" stroke="#91b5ef" stroke-width="1.6"/>
+<text x="62" y="311" font-family="Arial, Liberation Sans, sans-serif" font-size="24" font-weight="700" fill="#225bc1" text-anchor="start">Python  /  FastAPI</text>
+<rect x="798" y="289" width="75" height="32" rx="8" fill="#e4eeff" stroke="none" stroke-width="1.6"/>
+<text x="835.5" y="311" font-family="Consolas, Liberation Mono, monospace" font-size="18" font-weight="700" fill="#225bc1" text-anchor="middle">8000</text>
+<path d="M62 328H877 M469 344V407" fill="none" stroke="#d6e2f2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="62" y="362" font-family="Arial, Liberation Sans, sans-serif" font-size="23" font-weight="700" fill="#10253f" text-anchor="start">Session coordinator</text>
+<text x="62" y="393" font-family="Arial, Liberation Sans, sans-serif" font-size="19" font-weight="400" fill="#455c74" text-anchor="start">Turns, history and negotiation</text>
+<text x="496" y="362" font-family="Arial, Liberation Sans, sans-serif" font-size="23" font-weight="700" fill="#10253f" text-anchor="start">Entrepreneur agent</text>
+<text x="496" y="393" font-family="Arial, Liberation Sans, sans-serif" font-size="19" font-weight="400" fill="#455c74" text-anchor="start">Drafts pitches and suggested replies</text>
+<path d="M904 370H946V689H844V702" fill="none" stroke="#6941bd" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 7"/>
+<path d="M844 711l-8 -13h16Z" fill="#6941bd"/>
+<path d="M252 424V490H175V512 M252 490H765V512 M470 490V512" fill="none" stroke="#225bc1" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="273" y="466" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="700" fill="#225bc1" text-anchor="start">POST /evaluate  ·  One judge at a time</text>
+<path d="M175 522l-8 -13h16Z" fill="#225bc1"/>
+<rect x="36" y="522" width="278" height="125" rx="16" fill="#ffffff" stroke="#86cfc2" stroke-width="1.6"/>
+<text x="55" y="557" font-family="Arial, Liberation Sans, sans-serif" font-size="16" font-weight="700" fill="#087868" text-anchor="start">JUDGE 01</text>
+<rect x="224" y="536" width="70" height="32" rx="8" fill="#def5ef" stroke="none" stroke-width="1.6"/>
+<text x="259.0" y="558" font-family="Consolas, Liberation Mono, monospace" font-size="18" font-weight="700" fill="#087868" text-anchor="middle">8001</text>
+<text x="55" y="592" font-family="Arial, Liberation Sans, sans-serif" font-size="24" font-weight="700" fill="#10253f" text-anchor="start">Financial</text>
+<text x="55" y="622" font-family="Arial, Liberation Sans, sans-serif" font-size="19" font-weight="400" fill="#455c74" text-anchor="start">Business model</text>
+<path d="M175 647V678" fill="none" stroke="#6941bd" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 7"/>
+<path d="M470 522l-8 -13h16Z" fill="#225bc1"/>
+<rect x="331" y="522" width="278" height="125" rx="16" fill="#ffffff" stroke="#86cfc2" stroke-width="1.6"/>
+<text x="350" y="557" font-family="Arial, Liberation Sans, sans-serif" font-size="16" font-weight="700" fill="#087868" text-anchor="start">JUDGE 02</text>
+<rect x="519" y="536" width="70" height="32" rx="8" fill="#def5ef" stroke="none" stroke-width="1.6"/>
+<text x="554.0" y="558" font-family="Consolas, Liberation Mono, monospace" font-size="18" font-weight="700" fill="#087868" text-anchor="middle">8002</text>
+<text x="350" y="592" font-family="Arial, Liberation Sans, sans-serif" font-size="24" font-weight="700" fill="#10253f" text-anchor="start">Technical</text>
+<text x="350" y="622" font-family="Arial, Liberation Sans, sans-serif" font-size="19" font-weight="400" fill="#455c74" text-anchor="start">Technical feasibility</text>
+<path d="M470 647V678" fill="none" stroke="#6941bd" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 7"/>
+<path d="M765 522l-8 -13h16Z" fill="#225bc1"/>
+<rect x="626" y="522" width="278" height="125" rx="16" fill="#ffffff" stroke="#86cfc2" stroke-width="1.6"/>
+<text x="645" y="557" font-family="Arial, Liberation Sans, sans-serif" font-size="16" font-weight="700" fill="#087868" text-anchor="start">JUDGE 03</text>
+<rect x="814" y="536" width="70" height="32" rx="8" fill="#def5ef" stroke="none" stroke-width="1.6"/>
+<text x="849.0" y="558" font-family="Consolas, Liberation Mono, monospace" font-size="18" font-weight="700" fill="#087868" text-anchor="middle">8003</text>
+<text x="645" y="592" font-family="Arial, Liberation Sans, sans-serif" font-size="24" font-weight="700" fill="#10253f" text-anchor="start">Market</text>
+<text x="645" y="622" font-family="Arial, Liberation Sans, sans-serif" font-size="19" font-weight="400" fill="#455c74" text-anchor="start">Customer demand</text>
+<path d="M765 647V678" fill="none" stroke="#6941bd" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 7"/>
+<path d="M175 678H765 M470 678V701" fill="none" stroke="#6941bd" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 7"/>
+<path d="M470 711l-8 -13h16Z" fill="#6941bd"/>
+<rect x="36" y="711" width="868" height="78" rx="16" fill="#ede8fc" stroke="#bba9eb" stroke-width="1.6"/>
+<text x="61" y="759" font-family="Arial, Liberation Sans, sans-serif" font-size="25" font-weight="700" fill="#6941bd" text-anchor="start">Azure OpenAI</text>
+<text x="874" y="758" font-family="Arial, Liberation Sans, sans-serif" font-size="19" font-weight="400" fill="#10253f" text-anchor="end">CrewAI calls from all four agents</text>
+</svg>
