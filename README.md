@@ -4,7 +4,13 @@
 
 Pitch a startup in a 3D Unity studio. Three AI judges evaluate the same idea from different perspectives, ask follow-up questions and decide whether to invest. A fourth agent plays the entrepreneur and can help you draft answers. You decide what to say and which deals to accept.
 
-![The Unity studio with the entrepreneur facing the judges](Entrega_Escena/02_vista_general.png)
+## Demo
+
+[**▶ Watch the full simulation (3:51)**](https://raw.githubusercontent.com/ZeusTucZ/shark-tank-multiagent/main/Entrega_Escena/pitch-demo.mp4) · Silent video · Spanish on-screen dialogue
+
+Follow Puente’s pitch through the judges’ questions and a counteroffer. The walkthrough shows two outcomes, from a pitch that ends without funding to an accepted offer.
+
+[![The Unity studio with the entrepreneur facing the judges](Entrega_Escena/02_vista_general.png)](https://raw.githubusercontent.com/ZeusTucZ/shark-tank-multiagent/main/Entrega_Escena/pitch-demo.mp4)
 
 Team **Tokens de Neil** built this simulation for the Endava challenge in the Multi-Agent Systems Modeling with Computer Graphics course at Tecnológico de Monterrey, Campus Monterrey.
 
