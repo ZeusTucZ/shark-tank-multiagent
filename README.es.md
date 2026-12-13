@@ -4,6 +4,8 @@
 
 Escena de Unity del reto de ENDAVA (equipo Tokens de Neil, Modelación de sistemas multiagentes, grupo 305).
 
+[Ver la arquitectura del sistema](#arquitectura-del-sistema)
+
 ## Demostración
 
 **Simulación completa (3:51)** · Sin audio · Diálogos en español
@@ -66,7 +68,13 @@ La simulación funciona sin música. La banda sonora del programa no se distribu
 **Cámara cinemática** (`CamaraCinematica`): siempre se mueve despacio (acercamiento y vaivén) y cambia de toma en arco, sin atravesar el set.
 Antes de la sesión recorre la escena (general, emprendedor, pantalla, jueces). Durante la sesión enfoca a quien habla: el emprendedor queda a la derecha del cuadro y los jueces a la izquierda, para que no los tape su retrato. Mientras los agentes piensan muestra la mesa, sigue al juez que se va caminando y al final regresa a la toma general con el resultado. El botón de la cámara en la barra (o **Opciones → Cámara**) la apaga. Si pierde, se acerca al emprendedor llorando.
 
-### Qué corre por dentro
+## Arquitectura del sistema
+
+![Unity consulta a FastAPI. El servicio coordina a los jueces de finanzas, tecnología y mercado. Los tres jueces y el emprendedor usan Azure OpenAI.](docs/architecture.es.svg)
+
+Al iniciar una ronda, el servicio envía la propuesta a cada juez activo por turno mediante `POST /evaluate`. Unity consulta `GET /consultar_historial?desde=N` para recibir los mensajes nuevos y actualizar la escena. El jugador puede pedir al agente emprendedor que redacte una respuesta antes de enviarla.
+
+### Procesos y conexiones
 - `Agentes/1_juez_financiero.ipynb`, `2_juez_tecnologico.ipynb`, `3_juez_mercado.ipynb`: un juez cada uno (FastAPI).
 - `Agentes/4_emprendedor_servicio_unity.ipynb`: el emprendedor, que llama a los jueces, y el **Servicio** al que se conecta Unity.
 - `Agentes/correr_local.py`: corre el código de esos 4 notebooks sin Colab. Jueces en los puertos 8001-8003, Servicio en el 8000.
