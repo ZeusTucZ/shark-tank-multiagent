@@ -1,97 +1,86 @@
-# Shark Tank Judge Agent — Escena en Unity
+# Shark Tank | Multi-agent pitch simulator
 
-Escena de Unity del reto de ENDAVA (equipo Tokens de Neil, Modelación de sistemas multiagentes, grupo 305).
+**English** · [Español](README.es.md)
 
-![Vista general de la simulación](Entrega_Escena/02_vista_general.png)
+Pitch a startup in a 3D Unity studio. Three AI judges evaluate the same idea from different perspectives, ask follow-up questions and decide whether to invest. A fourth agent plays the entrepreneur and can help you draft answers. You decide what to say and which deals to accept.
 
-## Cómo abrirlo
-1. Unity **6000.3.7f1** (URP).
-2. En Unity Hub: *Add project from disk* y elegir esta carpeta.
-3. Abrir `Assets/Scenes/SharkTank.unity` y darle Play.
+![The Unity studio with the entrepreneur facing the judges](Entrega_Escena/02_vista_general.png)
 
-La primera vez Unity regenera `Library/`, tarda unos minutos.
+Team **Tokens de Neil** built this simulation for the Endava challenge in the Multi-Agent Systems Modeling with Computer Graphics course at Tecnológico de Monterrey, Campus Monterrey.
 
-## Estructura
-- `Assets/Scenes/SharkTank.unity`: la escena.
-- `Assets/Scripts/`: clases de la escena (`Emprendedor`, `Juez`, `Fondo`, `Pantalla`, `Marcador`, `Resultado`, `RondaManager`) y la conexión con los agentes (`ServicioCliente`, `LanzadorAgentes`, `FormularioIdea`, `DialogoNovela`, `VozAnimalese`, `CamaraCinematica`).
-- `Agentes/`: los 4 agentes (notebooks) y `correr_local.py`.
-- `ASSETS.md`: assets usados y su licencia (todos CC0).
+## Try a pitch
 
-## Conexión con los agentes
-Al darle **Play**, Unity levanta solo los 4 agentes en la computadora, abre el túnel de **ngrok** y se conecta. No hay que abrir Colab ni copiar URLs.
-El emprendedor les habla a los jueces por sus URLs públicas de ngrok.
+After [setup](#setup), choose **English** in the language selector. The Spanish labels below also help you navigate the original interface.
 
-Lo único que hace falta la primera vez:
-1. **Python 3.13** instalado ([python.org](https://www.python.org/downloads/)).
-2. **ngrok** instalado (por ejemplo desde Microsoft Store o [ngrok.com](https://ngrok.com/download)). Si no está, pyngrok lo descarga.
-3. Las claves en el archivo `Agentes/.env` (no se sube al repo):
+1. Choose **Jugar** (Play), then **Usar ejemplo** (Use example) to load **Puente**. For your own startup, enter at least a name and description. You can also supply the target market, revenue model, traction, funding request and use of funds.
+2. Write an opening pitch or leave it blank for the entrepreneur agent to draft. Select **Iniciar** (Start).
+3. Advance dialogue with **Space**, **Enter** or a click. When a judge asks a question, type your answer or select **IA** to generate an editable suggestion. Press **Enter** to send it.
+4. Review offers by amount, equity and conditions. Accept one or propose new terms. A judge can accept, counter or walk away. Other judges can improve their offers.
+
+The judges have up to three rounds. In the final round, each remaining judge must invest or withdraw. An accepted deal ends the simulation successfully. If everyone withdraws, return to the menu to try another pitch.
+
+## Setup
+
+Use Unity **6000.3.7f1** with the Universal Render Pipeline and Python **3.13**. The launcher accepts Python 3.10–3.13. You also need internet access and credentials for an Azure OpenAI deployment.
+
+1. Clone the repository and enter the project directory.
+
+   ```sh
+   git clone https://github.com/ZeusTucZ/shark-tank-multiagent.git
+   cd shark-tank-multiagent
    ```
-   AZURE_API_KEY=la_clave_del_equipo
-   NGROK_AUTH_TOKEN=el_token_de_ngrok_del_equipo
-   ```
-   Hay un ejemplo en `Agentes/.env.ejemplo`.
 
-El primer Play crea `Agentes/.venv` e instala los paquetes de `Agentes/requirements.txt`, lo que tarda unos 4 minutos. Los siguientes Play conectan en segundos.
-El menú de inicio dice **Agentes conectados por ngrok** y muestra la URL pública cuando todo está listo.
-Si ngrok no se puede abrir (falta el token, o la misma cuenta ya tiene el túnel abierto en otra computadora o en Colab), los agentes se conectan sin ngrok y el panel lo dice en amarillo con el motivo.
+2. Copy [Agentes/.env.ejemplo](Agentes/.env.ejemplo) to `Agentes/.env`. Set `AZURE_API_KEY` to your own key. Leave `NGROK_AUTH_TOKEN` empty for local connections between agents. Keep the file private.
+3. Check `AZURE_ENDPOINT` and `AZURE_DEPLOYMENT` in **all four** [agent notebooks](Agentes/). They reference the course resource and the deployment name `gpt-4.1-mini`. If you use another resource, replace both values with your endpoint and deployment name. A key alone does not change the endpoint.
+4. In Unity Hub, select **Add project from disk** and choose the folder containing `Assets`, `Packages` and `ProjectSettings`. Open [SharkTank.unity](Assets/Scenes/SharkTank.unity) and press **Play**.
+5. Allow a few minutes on the first launch. Unity imports assets, then the launcher creates `Agentes/.venv`, installs [Python dependencies](Agentes/requirements.txt) and starts the agents. Wait for the connection status before starting a pitch.
 
-### Cómo se usa
-Al darle Play aparece un **menú de inicio** al centro, como en un juego: **Jugar**, **Opciones** y **Salir**. Se maneja con el mouse o con el teclado (flechas, Enter, y Esc para volver). La interfaz usa los mismos marcos pixelados que la caja de diálogo, en oscuro.
-**Opciones** tiene voces, música, cámara y los agentes en Colab. Los agentes hablan en español.
+**Privacy and cost.** Local mode keeps communication between agents on your machine. Model requests still send pitch details and answers to Azure and may incur charges. Use fictional data for demos. Providing an ngrok token opens a public tunnel to the agent services. Leave it blank unless you need remote access.
 
-1. **Jugar** abre el formulario **Presenta tu idea** (los 7 campos de la HU1). Nombre y descripción son obligatorios; los demás son opcionales pero, si faltan, el emprendedor dirá que no los tiene definidos y los jueces lo castigan. **Usar ejemplo** llena la idea del equipo (Puente) con su pitch, en el idioma elegido; si no se cambia ningún campo, el emprendedor abre con ese pitch y responde con la ficha completa de Puente del notebook 4 (historia, cómo funciona, proyección y lo que aún no está definido). La pantalla del estudio muestra lo que se va escribiendo.
-2. **Tu pitch** (opcional): lo que el usuario le dice a los jueces al empezar. Si se deja vacío, el agente emprendedor lo escribe con los datos de la idea.
-3. **Iniciar**. Los jueces (financiero, tecnológico y mercado) responden por turnos: preguntan, invierten o se retiran.
-   Cada mensaje sale como en una novela visual (estilo Pokémon), con voz estilo Animal Crossing (cada personaje con su tono; se apaga con el botón del globo en la barra de arriba): el personaje que habla aparece de frente y abajo su caja de texto, letra por letra. El emprendedor sale a la izquierda y los jueces a la derecha. Se avanza con **Espacio**, **Enter** o **clic en la caja**. Mientras el siguiente agente piensa, la caja muestra "...".
-   Son **3 rondas** (el marcador dice "Ronda N de 3"). En la ronda 3 los jueces ya no preguntan: invierten o se retiran.
-   Los jueces saben que es un pitch hablado de una idea en etapa temprana: no piden contratos, documentos, demos ni un MVP, y no tener ventas o pilotos no basta para retirarse. En la ronda 3 invierten (aunque sea con condiciones, que salen en el diálogo) si tus respuestas fueron claras y coherentes.
-   Cuando un juez se retira, al terminar de leer su mensaje se levanta, gira y se va caminando hacia la derecha. Si un juez invierte, se queda en la mesa y el emprendedor gana.
-   Las respuestas son cortas: jueces ~80 palabras, emprendedor ~100 (y un tope de tokens por si acaso: `MAX_TOKENS` en los notebooks).
-   **Tú contestas las preguntas, juez por juez.** Cada juez hace una sola pregunta corta; al terminar de leerla, la caja de diálogo se queda con la pregunta y abajo aparece una línea para escribir. **Enter** o **▶** manda tu respuesta a ese juez (sale en el diálogo como la del emprendedor) y sigue el siguiente juez. Si te atoras, **IA** escribe en la casilla una respuesta sugerida por el agente emprendedor (al azar sale una buena, segura y con plan, o una floja que admite lo que falta); la puedes cambiar y la envías tú con Enter o ▶ (Servicio: `POST /sugerir` la redacta y `POST /responder` la manda).
-4. **Ofertas y negociación.** Cuando un juez invierte hace una oferta (monto, % y condiciones) y la partida sigue: los demás pueden competir con otra oferta. Al terminar esa ronda sale el panel **Ofertas**: en cada una puedes **Aceptar** o **Contraofertar** (monto, % y un argumento opcional). El juez acepta tu contraoferta, te hace otra o se va, y los rivales pueden mejorar la suya para quedarse con el trato (Servicio: `POST /negociar`).
-   **Al cerrar el trato**, el juez rodea la mesa, el emprendedor baja de la plataforma, se dan la mano, sale confeti y **¡GANASTE!** con el trato. Si lo dejas un rato, los dos se ponen a saltar y bailar.
-   Si nadie invierte (o todos se van en la negociación), el emprendedor se pone a llorar y al centro sale **Volver al menú**.
-5. Durante la partida, la barra de arriba tiene la ronda y cuatro botones con ícono: voces (globo), música (nota), cámara (cine o fija) y la casa, que regresa al menú. Si algo está apagado, su ícono sale tachado. El aviso de conexión solo aparece si se pierde la conexión con los agentes.
+## How the simulation works
 
-La simulación funciona sin música. La banda sonora del programa no se distribuye con este proyecto.
+[Unity’s launcher](Assets/Scripts/LanzadorAgentes.cs) starts [correr_local.py](Agentes/correr_local.py). The Python runner starts each judge in a separate process, waits for their health checks, then runs the entrepreneur and the FastAPI service. Unity sends the pitch to that service and polls for dialogue and decisions.
 
-**Cámara cinemática** (`CamaraCinematica`): siempre se mueve despacio (acercamiento y vaivén) y cambia de toma en arco, sin atravesar el set.
-Antes de la sesión recorre la escena (general, emprendedor, pantalla, jueces). Durante la sesión enfoca a quien habla: el emprendedor queda a la derecha del cuadro y los jueces a la izquierda, para que no los tape su retrato. Mientras los agentes piensan muestra la mesa, sigue al juez que se va caminando y al final regresa a la toma general con el resultado. El botón de la cámara en la barra (o **Opciones → Cámara**) la apaga. Si pierde, se acerca al emprendedor llorando.
+| Component | Responsibility | Local port |
+| --- | --- | --- |
+| [Entrepreneur and API](Agentes/4_emprendedor_servicio_unity.ipynb) | Drafts pitches and answers, coordinates judges and manages session state | 8000 |
+| [Financial judge](Agentes/1_juez_financiero.ipynb) | Evaluates the business model and financial case | 8001 |
+| [Technical judge](Agentes/2_juez_tecnologico.ipynb) | Evaluates feasibility and implementation | 8002 |
+| [Market judge](Agentes/3_juez_mercado.ipynb) | Evaluates customers and market demand | 8003 |
+| [Gateway](Agentes/correr_local.py) | Routes requests through a single optional ngrok tunnel | 8080 |
 
-### Qué corre por dentro
-- `Agentes/1_juez_financiero.ipynb`, `2_juez_tecnologico.ipynb`, `3_juez_mercado.ipynb`: un juez cada uno (FastAPI).
-- `Agentes/4_emprendedor_servicio_unity.ipynb`: el emprendedor, que llama a los jueces, y el **Servicio** al que se conecta Unity.
-- `Agentes/correr_local.py`: corre el código de esos 4 notebooks sin Colab. Jueces en los puertos 8001-8003, Servicio en el 8000.
-- **ngrok**: la cuenta gratis tiene un solo dominio, así que se abre **un** túnel hacia una "puerta" (puerto 8080) que reparte por ruta:
-  `https://<dominio>/financiero`, `/tecnologico`, `/mercado` y `/servicio`. El emprendedor llama a los jueces por esas URLs.
-  Unity habla con el Servicio por `localhost` para no gastar la cuota gratis de ngrok (20,000 peticiones al mes); `LanzadorAgentes.unityPorNgrok` lo cambia.
-  Cómo quedó la conexión se guarda en `Agentes/logs/conexion.json`.
-- `LanzadorAgentes` (Unity) arranca `correr_local.py` al darle Play. Los agentes siguen vivos entre un Play y otro, y se cierran solos al cerrar Unity.
-- Si algo falla, los mensajes de cada agente quedan en `Agentes/logs/`.
+In [Assets/Scripts](Assets/Scripts/), `ServicioCliente` handles HTTP requests, `RondaManager` updates the scene as decisions arrive, and `FormularioIdea` handles input and negotiation. `DialogoNovela` displays dialogue and `VozAnimalese` generates character sounds.
 
-Para probarlo sin Unity:
-```
-cd Agentes
-.venv\Scripts\python correr_local.py
-curl http://localhost:8000/estado
-```
+### Service API
 
-### Usar Colab en lugar de la computadora
-Los mismos notebooks funcionan en Colab:
-1. En cada notebook guardar `AZURE_API_KEY` y `NGROK_AUTH_TOKEN` en los secretos de Colab (icono de llave). Con ngrok gratis cada notebook necesita su propia cuenta (error `ERR_NGROK_108`).
-2. Correr 1, 2 y 3. Pegar sus URLs en el paso 7 del notebook 4 y correrlo. El paso 10 imprime la URL del Servicio.
-3. En Unity abrir **Opciones → Opciones avanzadas**, presionar **Usar agentes en Colab** y pegar esa URL.
+With Play mode running locally, open [the status endpoint](http://localhost:8000/estado) to check the service. The API uses Spanish route names in both interface languages.
 
-### Rutas del Servicio
-| Ruta | Qué hace |
-|---|---|
-| `GET /estado` | Unity revisa si está conectado |
-| `POST /iniciar_pitch` | Manda la idea y empieza la sesión. `{"usar_idea_por_defecto": false, "idea": {name, description, target_market, revenue_model, current_traction, investment_needed, use_of_funds, pitch}}` |
-| `GET /consultar_historial?desde=N` | Ronda, estado de cada juez, mensajes desde el N y resultado |
-| `POST /reiniciar` | Detiene la sesión y limpia todo |
+| Request | Purpose |
+| --- | --- |
+| `GET /estado` | Check service availability |
+| `POST /iniciar_pitch` | Start a session with a custom or sample idea |
+| `GET /consultar_historial?desde=0` | Read messages, round, judge states and outcome. Increase the offset to request later messages. |
+| `POST /sugerir` | Draft an answer for review |
+| `POST /responder` | Submit the player’s answer |
+| `POST /negociar` | Respond to an offer |
+| `POST /reiniciar` | Stop and reset the session |
 
-En Unity, `ServicioCliente` hace las peticiones y `RondaManager` actualiza el globo, los jueces, el marcador, la pantalla y el resultado.
-`FormularioIdea` es la interfaz (menú de inicio, formulario, opciones, barra con íconos, panel de ofertas, tarjeta al perder y "¡Ganaste!"; `Celebracion` y `Gestos` hacen el apretón de manos y el baile; `BotonMenu` resalta el botón elegido e `Iconos` dibuja los íconos por código). `DialogoNovela` es la caja de diálogo; los retratos están en `Assets/Resources/Retratos/`. `VozAnimalese` genera las voces por código (sin grabaciones); el tono de cada personaje se cambia en `RondaManager` (`vozEmprendedor`, `vozFinanciero`, `vozTecnologico`, `vozMercado`).
-Para conectarse a agentes en Colab: **Opciones → Opciones avanzadas**.
+### Optional Google Colab setup
 
-Las claves de Azure y el token de ngrok **no** van en este repo.
+Add `AZURE_API_KEY` and `NGROK_AUTH_TOKEN` to Colab Secrets for each notebook. Run notebooks 1–3 first. Copy their public URLs into step 7 of notebook 4, then run it. Copy the service URL printed in step 10. In Unity, open **Opciones → Opciones avanzadas → Usar agentes en Colab** and paste the service URL. This setup requires enough simultaneous ngrok sessions for the notebooks.
+
+## Troubleshooting
+
+| Symptom | What to check |
+| --- | --- |
+| Python cannot be found | Verify that `py -3.13` on Windows or `python3` on macOS or Linux starts a supported interpreter. Restart Unity after installing Python. |
+| A judge fails to start | Inspect `Agentes/logs/juez_*.log` and check whether another process is using ports 8000–8003 or 8080. |
+| Azure rejects a request | Check that the key, endpoint and deployment name belong to the same resource in every notebook. |
+| A yellow warning mentions ngrok | The runner can fall back to local connections. For remote use, check the token and close conflicting sessions. |
+| There is no background music | The show soundtrack is excluded. The simulation runs without it. |
+
+## Credits
+
+Lorenzo Orrante Román led the project. Neil Rodriguez and Ismael Alvarez developed the agents, Diego Uzcátegui built the scene and visualization, and Cesar Torres handled documentation and quality.
+
+See [asset credits and licenses](ASSETS.en.md) and the [scene class diagram](Entrega_Escena/06_diagrama_clases_escena.png).
